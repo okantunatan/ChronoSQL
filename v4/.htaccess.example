@@ -1,0 +1,26 @@
+# ==============================================================================
+# ChronoSQL - Apache Security & Basic Authentication Template
+# ------------------------------------------------------------------------------
+# 1. Copy this file to ".htaccess" in your ChronoSQL web directory.
+# 2. Generate a bcrypt password file OUTSIDE the web root:
+#      Windows (XAMPP): C:\xampp\apache\bin\htpasswd.exe -c -B C:\xampp\apache\conf\chronosql.htpasswd admin
+#      Linux (Apache) : htpasswd -c -B /etc/apache2/chronosql.htpasswd admin
+# 3. Update the AuthUserFile path below to match your environment.
+# 4. Ensure "AllowOverride All" is enabled in your Apache configuration.
+# ==============================================================================
+
+# Protect the entire ChronoSQL directory (UI + API + AI) with Apache Basic Authentication
+AuthType Basic
+AuthName "ChronoSQL - Restricted DBA Area"
+# Windows example: "C:/xampp/apache/conf/chronosql.htpasswd"
+# Linux example  : "/etc/apache2/chronosql.htpasswd"
+AuthUserFile "/path/to/chronosql.htpasswd"
+Require valid-user
+
+# Block direct HTTP access to configuration, environment, and hidden files
+<FilesMatch "^(config(\.example)?\.php|chronosql-config(\.sample)?\.php|\.env|\.ht.*|composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
+
+# Disable directory listing
+Options -Indexes
