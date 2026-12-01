@@ -1,0 +1,29 @@
+# Sensitive configuration & credentials
+config.php
+chronosql-config.php
+.env
+.htaccess
+*.htpasswd
+
+# Local database driver archives (e.g. SAP HANA Client Linux packages)
+drivers/*.tgz
+drivers/*.tar.gz
+drivers/*.zip
+
+# Runtime cache, logs & backups
+cache/
+*.log
+*.bak
+*.tmp
+
+# OS & IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+
+# Exclude Docker files from standard (non-Docker) repository
+Dockerfile
+docker-compose.yml
+.dockerignore
