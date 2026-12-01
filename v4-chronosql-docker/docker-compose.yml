@@ -1,0 +1,28 @@
+services:
+  chronosql:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: chronosql
+    restart: unless-stopped
+    ports:
+      - "${CHRONOSQL_PORT:-8080}:80"
+    environment:
+      # Path to the external configuration file mounted outside the web root
+      CHRONOSQL_CONFIG_PATH: /var/www/chronosql-config.php
+      # Apache Basic Authentication credentials generated at container startup
+      CHRONOSQL_AUTH_USER: ${CHRONOSQL_AUTH_USER:-admin}
+      CHRONOSQL_AUTH_PASS: ${CHRONOSQL_AUTH_PASS:-change_me_now}
+      # Container timezone
+      TZ: ${TZ:-Europe/Zurich}
+    volumes:
+      # Mount the real config file as read-only outside /var/www/html
+      - ${CHRONOSQL_HOST_CONFIG:-./chronosql-config.php}:/var/www/chronosql-config.php:ro
+      # Persist runtime cache across container restarts
+      - chronosql_cache:/var/www/html/cache
+    extra_hosts:
+      # Allow container to reach local Ollama or host services via host.docker.internal
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  chronosql_cache:
