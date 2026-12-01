@@ -9,11 +9,12 @@
 Built by [**Okan Tunatan**](https://www.linkedin.com/in/tunatanokan/) — Building Software-Driven Data Solutions.
 
 <div align="center">
-  <video src="https://github.com/user-attachments/assets/6322b4cb-91f0-4672-b0cc-2648282c40ab" controls="controls" style="max-width: 800px;">
+  <video src="https://github.com/user-attachments/assets/8cbac43c-293d-4ed8-83a4-01526fa710c3" controls="controls" style="max-width: 800px;">
   </video>
 </div>
 
 ---
+
 
 ## 1. Purpose
 
