@@ -1,0 +1,24 @@
+# Version control & documentation
+.git
+.gitignore
+README.md
+CHANGELOG.md
+CHRONOSQL_V3_RELEASE_NOTES.md
+readme_assets/
+
+# Sensitive local configuration & credentials
+.env
+.env.*
+config.php
+chronosql-config.php
+.htaccess
+.htaccess.example
+*.htpasswd
+
+# Runtime cache, logs & IDE artifacts
+cache/
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
